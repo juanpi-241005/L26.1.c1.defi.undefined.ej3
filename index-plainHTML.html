@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edad Personas - HTML Plano</title>
+</head>
+<body>
+    <section id="body">
+        <h2>Gestión de Edades (HTML Plano)</h2>
+        <button id="body_btnProcesarEdad">Procesar 1 Edad</button>
+        <hr>
+        <div>
+            La Edad Promedio de los Registrados sería: <span id="body_lblPromedio">0</span>
+        </div>
+        <div>
+            Cantidad de Registros al Momento: <span id="body_lblCantRegistros">0</span>
+        </div>
+        <div>
+            Porcentaje de Personas con mas de 18 años de Edad: <span id="body_lblPorcentajeMayorEdad">0</span>%
+        </div>
+        <div id="body_lblEdadesPersonas"></div>
+    </section>
+
+    <section id="edad" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 300px;">
+        <h5 id="edad_lblEdad">Procesar Edad</h5>
+        <label>Edad: <input type="number" id="edad_inEdad" placeholder="Ej: 25"></label>
+        <br><br>
+        <button id="edad_btCancelar">Cancelar</button>
+        <button id="edad_btAceptar">Aceptar</button>
+    </section>
+
+    <script type="module">
+        import CI_cPersonas from "./dist/controllers/CI_cPersonas.js";
+        import CI_cEdad from "./dist/controllers/CI_cEdad.js";
+        
+        // Opción: Usar vistas de views-plainHTML/
+        import CI_vPersonas from "./dist/views-plainHTML/CI_vPersonas.js";
+        import CI_vEdad from "./dist/views-plainHTML/CI_vEdad.js";
+
+        const vistaPersonas = new CI_vPersonas();
+        const vistaEdad = new CI_vEdad();
+        const controladorEdad = new CI_cEdad(vistaEdad);
+        new CI_cPersonas(vistaPersonas, controladorEdad);
+    </script>
+</body>
+</html>

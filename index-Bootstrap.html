@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edad Personas - Bootstrap</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app-bootstrap" class="container mt-5">
+        <h2>Gestión de Edades (Bootstrap)</h2>
+        <button type="button" class="btn btn-primary" id="body_btnProcesarEdad">Procesar 1 Edad</button>
+        <hr>
+        <div class="alert alert-info">
+            La Edad Promedio de los Registrados sería: <span id="body_lblPromedio" class="fw-bold">0</span>
+        </div>
+        <div class="alert alert-secondary">
+            Cantidad de Registros al Momento: <span id="body_lblCantRegistros">0</span>
+        </div>
+        <div class="alert alert-secondary">
+            Porcentaje de Personas con mas de 18 años de Edad: <span id="body_lblPorcentajeMayorEdad" class="fw-bold">0</span>%
+        </div>
+        <div class="alert alert-light" id="body_lblEdadesPersonas"></div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edad" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Procesar Edad</h5>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label">Edad:</label>
+                    <input type="number" class="form-control" id="edad_inEdad" placeholder="Ej: 25">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="edad_btCancelar">Cancelar</button>
+                    <button type="button" class="btn btn-success" id="edad_btAceptar">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import CI_cPersonas from "./dist/controllers/CI_cPersonas.js";
+        import CI_cEdad from "./dist/controllers/CI_cEdad.js";
+        
+        // Opción: Usar vistas de views-Bootstrap/
+        import CI_vPersonas from "./dist/views-Bootstrap/CI_vPersonas.js";
+        import CI_vEdad from "./dist/views-Bootstrap/CI_vEdad.js";
+
+        const vistaPersonas = new CI_vPersonas();
+        const vistaEdad = new CI_vEdad();
+        const controladorEdad = new CI_cEdad(vistaEdad);
+        new CI_cPersonas(vistaPersonas, controladorEdad);
+    </script>
+</body>
+</html>
